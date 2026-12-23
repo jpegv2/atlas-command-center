@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Atlas local-first two-agent collaboration console.">
+<title>Atlas · Collaboration</title>
+<link rel="stylesheet" href="style.css">
+<script src="model.js" defer></script><script src="app.js" defer></script>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand"><span class="compass" aria-hidden="true">✦</span><div>ATLAS <small>COMMAND CENTER</small></div></div>
+    <a class="back" href="../index.html">‹ Content studio</a>
+    <div class="side-title">DISCUSSIONS <button class="icon-btn" id="newSide" aria-label="New discussion">+</button></div>
+    <div id="discussions" class="discussion-list" aria-live="polite"></div>
+    <div class="side-bottom"><button id="backup" class="quiet">Export workspace</button><button id="restore" class="quiet">Restore workspace</button><input id="backupFile" type="file" accept="application/json,.json" hidden><div class="status"><span class="status-dot"></span><span id="storageStatus">Local workspace</span></div></div>
+  </aside>
+  <main class="main">
+    <header class="top"><div><div class="eyebrow">COLLABORATION WORKSPACE</div><h1>Command center</h1></div><div class="top-actions"><a href="#help" id="helpLink" class="quiet">How it works</a><button class="primary" id="newTop">+ New discussion</button></div></header>
+    <section class="agent-strip" aria-label="Agents">
+      <div class="agent"><span class="avatar atlas">A</span><div><strong>Atlas <small>ChatGPT</small></strong><span>Research · architecture · synthesis</span></div><span class="tag" id="atlasState">Manual handoff</span></div>
+      <div class="agent"><span class="avatar grok">G</span><div><strong>Grok <small>xAI</small></strong><span>Challenge · critique · alternative ideas</span></div><span class="tag" id="grokState">Manual handoff</span></div>
+    </section>
+    <section id="overview" class="stats"></section>
+    <div id="empty" class="empty-panel">
+      <div class="orb" aria-hidden="true">✦</div><h2>Start a shared objective</h2><p>Give Atlas and Grok one brief, exchange real responses in turn, and approve useful lessons before keeping them as shared context.</p><button class="primary" id="newEmpty">Create first discussion</button>
+    </div>
+    <div class="workspace" id="workspace" hidden>
+      <section class="thread">
+        <article class="panel brief"><div class="panel-head"><div><div class="eyebrow">CURRENT OBJECTIVE</div><h2 id="threadTitle"></h2></div><span id="phase" class="pill"></span></div><p id="threadBrief" class="preserve"></p><div id="progress"></div></article>
+        <article class="panel conversation"><div class="panel-head"><div><h2>Agent transcript</h2><p class="sub">Actual replies pasted from each assistant.</p></div><span class="sub" id="revision"></span></div><div id="transcript"></div></article>
+        <article class="panel" id="reviewPanel"><div class="panel-head"><div><h2>Human approval</h2><p class="sub">Only you decide what to preserve or continue.</p></div><span class="avatar human">U</span></div><div id="approval"></div><div id="decisionLog"></div></article>
+      </section>
+      <aside class="right">
+        <article class="panel next"><div class="eyebrow">NEXT HANDOFF</div><h2 id="nextSpeaker"></h2><p id="handoffHint" class="sub"></p><div id="handoffControls"><label class="check"><input id="includeHistory" type="checkbox" checked> Include recent agent replies</label><label class="check"><input id="includeMemory" type="checkbox" checked> Include approved lessons</label><label for="prompt">Review shared context</label><textarea id="prompt" class="prompt" readonly rows="9"></textarea><button class="primary wide" id="copyPrompt">Copy handoff prompt</button><a id="openAssistant" class="secondary wide" target="_blank" rel="noopener noreferrer" href="https://chatgpt.com/">Open assistant</a><label for="reply" class="reply-label">Paste the actual reply</label><textarea id="reply" rows="6" maxlength="30000" placeholder="Paste only the response from the expected assistant."></textarea><button id="saveReply" class="primary wide">Record reply</button></div></article>
+        <article class="panel"><div class="panel-head"><div><h2>Approved memory</h2><p class="sub">Selected lessons, not automatic training.</p></div><button id="addMemory" class="icon-btn" aria-label="Approve a lesson">+</button></div><div id="memory"></div></article>
+      </aside>
+    </div>
+    <footer id="help">Local browser storage · No automatic API calls · No publishing or spending by agents</footer>
+  </main>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<dialog id="dialog" aria-labelledby="dialogTitle"><div class="dialog-header"><h2 id="dialogTitle"></h2><button class="icon-btn" id="closeDialog" aria-label="Close">×</button></div><div id="dialogBody"></div></dialog>
+</body>
+</html>

@@ -2,6 +2,10 @@
 
 A local-first, lightweight content production dashboard for planning short-form videos from research through editing, review, publication and performance tracking.
 
+## Atlas + Grok collaboration (v2 prototype)
+
+Open [the collaboration console](collaboration/index.html) to create a shared brief, take turns between Atlas (ChatGPT) and Grok, review real pasted responses, approve lessons, and keep an auditable local transcript. No API keys, automatic messages, or paid requests are needed. The standalone console does not directly connect or sync the assistants; you manually relay the prompts and actual replies. See [collaboration setup](collaboration/README.md).
+
 ## Features
 
 - Research and production queue with editable creative briefs and scripts
@@ -13,7 +17,7 @@ A local-first, lightweight content production dashboard for planning short-form 
 
 ## Quick start
 
-Clone this repository or download `index.html`, then open it in a modern browser. No package installation, account, backend, or API credentials are required. For local development you can also run `python -m http.server 8000` and open `http://localhost:8000`.
+Clone this repository or download `index.html`, then open it in a modern browser. No package installation, account, backend, or API credentials are required. For local development, from the repository root run `python -m http.server 8000 --bind 127.0.0.1` and open `http://localhost:8000`. The original dashboard remains available at the root; collaboration is at `/collaboration/`.
 
 ## Privacy and limitations
 
