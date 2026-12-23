@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Atlas | AI Collaboration</title><link rel="stylesheet" href="/static/style.css"><script src="/static/app.js" defer></script></head>
+<body>
+<div class="shell">
+<aside class="side">
+<header class="brand"><div class="mark">A</div><div><strong>ATLAS</strong><small>Command Center</small></div></header>
+<div class="side-label">WORKSPACE</div>
+<button id="new" class="primary">+ New discussion</button>
+<div id="discussions" class="discussion-list"></div>
+<div class="side-bottom"><span class="dot"></span> Local workspace <button id="export" class="secondary">Export backup</button></div>
+</aside>
+<main>
+<header class="topbar"><div><p class="eyebrow">AUTOMATIC COLLABORATION</p><h1>AI command center</h1></div><span class="pill" id="connection">Connecting…</span></header>
+<div id="metrics" class="metrics"></div>
+<div id="notice" role="status" aria-live="polite"></div>
+<section class="providers" id="providers"></section>
+<section id="create-panel" class="panel" hidden aria-labelledby="create-heading">
+<h2 id="create-heading">Start a discussion</h2><form id="create-form"><label for="title">Project or question</label><input id="title" maxlength="120" required placeholder="Atlas Studio production workflow"><label for="brief">Brief and requirements</label><textarea id="brief" rows="5" maxlength="3500" required placeholder="What should the two advisors solve together?"></textarea><button class="primary" type="submit">Create discussion</button></form></section>
+<section id="empty" class="panel empty"><h2>Bring your two AI advisors together.</h2><p>Create a discussion, run a no-cost simulation, then connect your own API accounts when ready.</p><button id="empty-new" class="primary">New discussion</button></section>
+<section id="workspace" hidden>
+<div class="panel heading-panel"><div class="split"><h2 id="discussion-title"></h2><span id="status" class="pill"></span></div><p id="discussion-brief"></p></div>
+<div class="columns">
+<div class="left">
+<section class="panel"><div class="split"><h2>Conversation</h2><span id="rubric" class="muted"></span></div><div id="transcript" class="transcript"></div></section>
+<section class="panel"><h2>Run history</h2><div id="runs"></div></section>
+</div>
+<div class="right">
+<section class="panel"><h2>Orchestration</h2><form id="run-form">
+<label for="mode">Run mode</label><select id="mode"><option value="mock">Simulation — no API calls</option><option value="live">Live model APIs</option></select>
+<label for="turns">Number of replies</label><select id="turns"><option value="2">2 — one each</option><option value="4">4 — two each</option><option value="6">6 — three each</option></select>
+<label class="check"><input type="checkbox" id="use-memory"> Include relevant approved lessons</label>
+<div id="live-warning" class="warning" hidden><p>Live runs send your brief, prior replies, and selected approved lessons to OpenAI and xAI servers. API charges may apply. Local estimated limits are not guaranteed billing caps.</p><label class="check"><input type="checkbox" id="confirmed"> I authorize this live run and its data sharing.</label></div>
+<button id="run" class="primary" type="submit">Start run</button><p id="run-note" class="muted"></p>
+</form></section>
+<section class="panel" id="review-panel"><h2>Your review</h2><p>Review evidence and risks before approving a result or allowing another run.</p><label for="review-note">Review note (optional)</label><textarea id="review-note" rows="3" maxlength="3000"></textarea><div class="actions"><button id="approve" class="primary">Approve outcome</button><button id="continue" class="secondary">Continue discussion</button></div><div id="decisions"></div></section>
+<section class="panel"><h2>Approved memory</h2><p>Only lessons you explicitly save from live replies are eligible for future retrieval. This does not change model weights.</p><form id="memory-form"><label for="source">Source reply</label><select id="source"></select><label for="lesson">Your verified lesson</label><textarea id="lesson" maxlength="1500" rows="3" placeholder="Enter a verified takeaway"></textarea><label class="check"><input id="shared" type="checkbox"> Make retrievable in other discussions</label><button id="save-lesson" class="secondary" type="submit">Approve lesson</button></form><label for="memory-search">Search this discussion's lessons</label><input id="memory-search" placeholder="Search lessons"><div id="memories"></div></section>
+</div></div>
+</section>
+<footer>Loopback only · Private SQLite storage · Review required after every run</footer>
+</main></div></body></html>

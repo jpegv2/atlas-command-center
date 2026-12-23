@@ -2,7 +2,11 @@
 
 A local-first, lightweight content production dashboard for planning short-form videos from research through editing, review, publication and performance tracking.
 
-## Atlas + Grok collaboration (v2 prototype)
+## Atlas + Grok automatic collaboration (v3 prototype)
+
+[Automatic collaboration setup](automatic/README.md) — a local Python backend and dashboard with bounded alternating API turns, an explicit live-call confirmation, a human review gate, source-linked approved memory, and estimated usage limits. A simulation mode tests the workflow without provider calls. Run it on your PC; GitHub hosts the source, not the live backend. This is shared contextual memory, not model-weight training. Real provider calls require your own separately billed API access.
+
+## Atlas + Grok manual collaboration (v2 prototype)
 
 Open [the collaboration console](collaboration/index.html) to create a shared brief, take turns between Atlas (ChatGPT) and Grok, review real pasted responses, approve lessons, and keep an auditable local transcript. No API keys, automatic messages, or paid requests are needed. The standalone console does not directly connect or sync the assistants; you manually relay the prompts and actual replies. See [collaboration setup](collaboration/README.md).
 
@@ -21,7 +25,7 @@ Clone this repository or download `index.html`, then open it in a modern browser
 
 ## Privacy and limitations
 
-Data is stored in the current browser, not synchronized to a server. Keep regular backups. The app does not automatically publish content or connect to social media or AI services. AI handoff prompts are copied and pasted manually; review them before sharing. The bundled projects are fictional editing examples, and analytics are entered manually.
+The original dashboard and manual console store data in the current browser, not synchronized to a server. The separate automatic console stores data in local SQLite. Keep regular backups. The original dashboard does not automatically publish content or connect to social media or AI services. The automatic console only connects to model APIs after explicit live configuration and per-run approval. AI handoff prompts are copied and pasted manually; review them before sharing. The bundled projects are fictional editing examples, and analytics are entered manually.
 
 ## Project status
 
