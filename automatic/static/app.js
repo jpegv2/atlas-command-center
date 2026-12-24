@@ -14,7 +14,7 @@ async function request(path,method="GET",body){
 }
 function showNew(){if(busy)return;$("create-panel").hidden=false;$("empty").hidden=true;$("title").focus()}
 function renderState(){
-  $("connection").textContent=state.live_ready?"Live available · confirmation required":"Simulation only";
+  $("connection").textContent=(state.transport==="https"?"Local HTTPS · ":"Local HTTP · ")+(state.live_ready?"Live available · confirmation required":"Simulation only");
   const c=$("metrics");c.replaceChildren();
   for(const [v,l] of [[state.discussion_count,"Discussions"],[state.turn_count,"Replies"],[state.memory_count,"Approved lessons"],[money(state.usage.estimated_reserved_usd_today),"Reserved estimate today (UTC)"]]){
     const item=el("div",undefined,"metric");item.append(el("strong",String(v)),el("small",l));c.append(item);

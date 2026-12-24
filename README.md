@@ -4,7 +4,7 @@ A local-first, lightweight content production dashboard for planning short-form 
 
 ## Atlas + Grok automatic collaboration (v3 prototype)
 
-[Automatic collaboration setup](automatic/README.md) — a local Python backend and dashboard with bounded alternating API turns, an explicit live-call confirmation, a human review gate, source-linked approved memory, and estimated usage limits. A simulation mode tests the workflow without provider calls. Run it on your PC; GitHub hosts the source, not the live backend. This is shared contextual memory, not model-weight training. Real provider calls require your own separately billed API access.
+[Automatic collaboration setup](automatic/README.md) — a local Python backend and dashboard with bounded alternating API turns, an explicit live-call confirmation, a human review gate, source-linked approved memory, and estimated usage limits. A simulation mode tests the workflow without provider calls. Run it on your PC; GitHub hosts the source, not the live backend. This is shared contextual memory, not model-weight training. Real provider calls require your own separately billed API access. Optional [trusted local HTTPS on Windows](automatic/README.md#trusted-local-https-on-windows-optional) is available without exposing the server to the internet.
 
 ## Atlas + Grok manual collaboration (v2 prototype)
 

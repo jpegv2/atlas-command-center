@@ -1,4 +1,4 @@
-"""Loopback-only HTTP interface. Run from the repository root."""
+"""Loopback-only HTTP or HTTPS interface. Run from the repository root."""
 from __future__ import annotations
 import os, re, secrets
 from pathlib import Path
@@ -31,21 +31,25 @@ class Memory(StrictModel):
     body: str = Field(min_length=1,max_length=1500)
     shared: StrictBool = False
 
-def build_app(engine):
+def build_app(engine, secure=False):
     app=FastAPI(title="Atlas local collaboration",docs_url=None,redoc_url=None,openapi_url=None)
     csrf=secrets.token_urlsafe(32)
     @app.middleware("http")
     async def protect(request:Request,call_next):
         host=request.headers.get("host","")
         origin=request.headers.get("origin")
+        scheme="https" if secure else "http"
+        expected_origin=scheme+"://"+host
         # Reject unexpected hosts and cross-origin requests, even from other local sites.
         denial=None
         if not re.fullmatch(r"(?:localhost|127\.0\.0\.1)(?::[0-9]{1,5})?",host):
             denial="Only loopback hostnames are accepted."
-        elif origin is not None and origin!="http://"+host:
+        elif request.scope.get("scheme")!=scheme:
+            denial="Incorrect connection scheme."
+        elif origin is not None and origin!=expected_origin:
             denial="Cross-origin requests are blocked."
         elif request.method not in ("GET","HEAD"):
-            if origin!="http://"+host or not secrets.compare_digest(request.headers.get("x-atlas-csrf",""),csrf):
+            if origin!=expected_origin or not secrets.compare_digest(request.headers.get("x-atlas-csrf",""),csrf):
                 denial="Request verification failed."
             else:
                 length=request.headers.get("content-length","0")
@@ -65,7 +69,7 @@ def build_app(engine):
     @app.get("/")
     def home():return FileResponse(STATIC/"index.html")
     @app.get("/api/state")
-    def state():return {**engine.state(),"csrf":csrf}
+    def state():return {**engine.state(),"csrf":csrf,"transport":"https" if secure else "http"}
     @app.get("/api/discussions/{d}")
     def detail(d:str):return engine.detail(d)
     @app.post("/api/discussions")
@@ -112,7 +116,17 @@ def main():
     settings=Settings.from_env()
     port=int(os.getenv("ATLAS_PORT","8765"))
     if not 1024<=port<=65535:raise SystemExit("Invalid ATLAS_PORT.")
+    secure=os.getenv("ATLAS_HTTPS")=="1"
+    options={}
+    if secure:
+        from .tls import validate
+        try:
+            cert,key=validate(settings.data_dir)
+        except (ValueError,OSError) as exc:
+            raise SystemExit("HTTPS startup stopped: "+str(exc)) from None
+        options={"ssl_certfile":str(cert),"ssl_keyfile":str(key)}
     with instance_lock(settings.data_dir):
-        uvicorn.run(build_app(Engine(settings)),host="127.0.0.1",port=port,workers=1,access_log=False)
+        uvicorn.run(build_app(Engine(settings),secure=secure),host="127.0.0.1",port=port,workers=1,
+                    proxy_headers=False,access_log=False,**options)
 
 if __name__=="__main__":main()
