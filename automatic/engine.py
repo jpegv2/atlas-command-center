@@ -13,7 +13,7 @@ from contextlib import contextmanager
 import httpx
 
 PROVIDERS = ("Atlas", "Grok")
-ENDPOINTS = {"Atlas": "https://api.openai.com/v1/responses", "Grok": "https://api.x.ai/v1/responses"}
+ENDPOINTS = {"Atlas": "https://api.openai.com/v1/responses", "Grok": "https://api.grok.com/v1/responses"}
 MAX_PROMPT_BYTES = 16000
 MAX_OUTPUT_TOKENS = 1200
 MAX_TURNS = 6
@@ -225,8 +225,12 @@ class Engine:
         # Fixed official destinations; no arbitrary URL, redirects, tools, or retries.
         try:
             with httpx.Client(timeout=httpx.Timeout(60,connect=10),follow_redirects=False,trust_env=False) as client:
-                response=client.post(ENDPOINTS[provider],headers={"Authorization":"Bearer "+config.key,"Content-Type":"application/json"},
-                    json={"model":config.model,"input":prompt,"max_output_tokens":max_tokens,"store":False,"tools":[]})
+                payload={"model":config.model,"input":prompt,"max_output_tokens":max_tokens,"store":False,"tools":[]}
+                # Low reasoning on the documented starter models preserves the output
+                # allowance for actual text. Other model IDs retain provider defaults.
+                if config.model in ("gpt-6.1-terra","grok-4.3"):
+                    payload["reasoning"]={"effort":"low"}
+                response=client.post(ENDPOINTS[provider],headers={"Authorization":"Bearer "+config.key,"Content-Type":"application/json"},json=payload)
         except httpx.HTTPError:
             raise RuntimeError("Provider request could not be confirmed. Check provider usage; no retry was made.") from None
         if response.status_code!=200:

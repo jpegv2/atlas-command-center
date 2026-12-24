@@ -90,10 +90,13 @@ class EngineTests(unittest.TestCase):
             return httpx.Response(200,json={"status":"completed","output":[{"type":"message","content":[{"type":"output_text","text":"verified fake HTTP"}]}],"usage":{"input_tokens":7,"output_tokens":8}})
         actual_client=httpx.Client
         with patch("automatic.engine.httpx.Client",side_effect=lambda **kw: actual_client(transport=httpx.MockTransport(respond),**kw)):
-            for p,url in (("Atlas","https://api.openai.com/v1/responses"),("Grok","https://api.x.ai/v1/responses")):
+            for p,url in (("Atlas","https://api.openai.com/v1/responses"),("Grok","https://api.grok.com/v1/responses")):
                 self.assertEqual(self.e._provider_call(p,self.settings.providers[p],"test",1000),("verified fake HTTP",7,8))
                 req=requests[-1];self.assertEqual(str(req.url),url)
                 payload=json.loads(req.content);self.assertEqual(payload["tools"],[]);self.assertIs(payload["store"],False);self.assertEqual(payload["max_output_tokens"],1000)
+            for provider,model in (("Atlas","gpt-6.1-terra"),("Grok","grok-4.3")):
+                self.e._provider_call(provider,Provider("fake-key",model,1,5),"test",1000)
+                self.assertEqual(json.loads(requests[-1].content)["reasoning"],{"effort":"low"})
     def test_http_api_and_security(self):
         client=TestClient(build_app(self.e),base_url="http://localhost")
         r=client.get("/");self.assertEqual(r.status_code,200);self.assertIn("AI command center",r.text)
